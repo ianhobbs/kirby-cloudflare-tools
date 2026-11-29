@@ -15,7 +15,7 @@
     "kirby",
     "kirby-cms",
     "kirby-plugin",
-    "kirby5",
+    "kirby6",
     "cloudflare",
     "cdn",
     "cache",
@@ -33,7 +33,7 @@
     "bnomei/kirby-janitor": "Adds Panel buttons for the cloudflare-tools:purge and cloudflare-tools:check commands"
   },
   "conflict": {
-    "getkirby/cms": "<5.0.0 || >=6.0.0"
+    "getkirby/cms": "<6.0.0 || >=7.0.0"
   },
   "autoload": {
     "psr-4": {
@@ -43,7 +43,7 @@
   "extra": {
     "installer-name": "cloudflare-tools",
     "kirby": {
-      "compatible": "^5.0"
+      "compatible": "^6.0"
     }
   },
   "config": {

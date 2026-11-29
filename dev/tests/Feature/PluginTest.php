@@ -8,8 +8,11 @@ use Kirby\Cms\App;
 it('registers the plugin with its version', function () {
     $plugin = App::plugin('ianhobbs/cloudflare-tools');
 
+    // one version everywhere: index.php and package.json
+    $package = json_decode(file_get_contents(__DIR__ . '/../../../package.json'), true);
+
     expect($plugin)->not->toBeNull()
-        ->and($plugin->version())->toBe('1.0.4');
+        ->and($plugin->version())->toBe($package['version']);
 });
 
 it('follows Kirby\'s naming convention: kirby- prefix outside Kirby only', function () {
@@ -21,7 +24,8 @@ it('follows Kirby\'s naming convention: kirby- prefix outside Kirby only', funct
         // inside Kirby
         ->and(App::plugin('ianhobbs/cloudflare-tools'))->not->toBeNull()
         ->and($composer['extra']['installer-name'])->toBe('cloudflare-tools')
-        ->and($composer['extra']['kirby']['compatible'])->toBe('^5.0');
+        ->and($composer['extra']['kirby']['compatible'])->toBe('^6.0')
+        ->and($composer['conflict']['getkirby/cms'])->toBe('<6.0.0 || >=7.0.0');
 });
 
 it('shows its licence in the System view, with a status that opens the dialog', function () {

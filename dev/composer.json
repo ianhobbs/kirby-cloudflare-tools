@@ -4,14 +4,12 @@
   "license": "MIT",
   "type": "project",
   "require-dev": {
-    "getkirby/cms": "^6.0@beta",
+    "getkirby/cms": "^6.0",
     "pestphp/pest": "^4.0",
     "johannschopplich/kirby-helpers": "^7.0",
     "getkirby/cli": "^1.10",
     "bnomei/kirby-mcp": "^6.1"
   },
-  "minimum-stability": "beta",
-  "prefer-stable": true,
   "scripts": {
     "test": "pest --colors=always",
     "test:coverage": "pest --colors=always --coverage",
