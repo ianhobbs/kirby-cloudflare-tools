@@ -17,6 +17,7 @@ use Kirby\Cms\Find;
 use Kirby\Cms\Page;
 use Kirby\Exception\Exception;
 use Kirby\Toolkit\Escape;
+use Kirby\Toolkit\HtmlString;
 
 return [
     Guard::AREA => function () {
@@ -92,7 +93,8 @@ return [
                                 $text .= '<p><a href="' . Escape::attr($info['shop']) . '" target="_blank" rel="noopener">Buy a licence</a></p>';
                             }
 
-                            $fields = ['info' => ['type' => 'info', 'theme' => $theme, 'text' => $text]];
+                            // Kirby 6 escapes plain strings; this one is built from escaped parts
+                            $fields = ['info' => ['type' => 'info', 'theme' => $theme, 'text' => new HtmlString($text)]];
 
                             // development sites need nothing: show the status and a Close button
                             if ($info['status'] === 'demo') {
@@ -184,7 +186,7 @@ return [
                             return [
                                 'component' => 'k-text-dialog',
                                 'props'     => [
-                                    'text'         => $text,
+                                    'text'         => new HtmlString($text),
                                     'size'         => 'large',
                                     'submitButton' => [
                                         'text'  => 'Purge ' . count($urls) . ' ' . (count($urls) === 1 ? 'URL' : 'URLs'),

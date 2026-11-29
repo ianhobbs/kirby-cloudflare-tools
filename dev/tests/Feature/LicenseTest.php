@@ -5,6 +5,7 @@ use IanHobbs\CloudflareTools\Licensing\LicenseManager;
 use IanHobbs\CloudflareTools\Licensing\Polar;
 use Kirby\Cms\App;
 use Kirby\Exception\PermissionException;
+use Kirby\Toolkit\HtmlString;
 
 const ORG = '11111111-2222-3333-4444-555555555555';
 const KEY = 'CFT-1234-5678-ABCD';
@@ -284,7 +285,11 @@ it('activates from the licence dialog, for admins', function () {
 
     $dialog = kirby()->extensions('areas')['cloudflare-tools'][0](kirby())['dialogs']['cloudflare-tools.license'];
 
-    expect($dialog['load']()['props']['fields'])->toHaveKeys(['info', 'key'])
+    $fields = $dialog['load']()['props']['fields'];
+
+    expect($fields)->toHaveKeys(['info', 'key'])
+        // Kirby 6 escapes plain strings; the status text is trusted HTML
+        ->and($fields['info']['text'])->toBeInstanceOf(HtmlString::class)
         ->and($dialog['submit']()['message'])->toBe('Licence active for example.com')
         ->and($fake->last()['body']['label'])->toBe('example.com');
 });

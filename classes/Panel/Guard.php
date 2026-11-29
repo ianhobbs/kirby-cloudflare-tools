@@ -10,7 +10,6 @@ use Kirby\Cms\User;
 use Kirby\Exception\Exception;
 use Kirby\Exception\InvalidArgumentException;
 use Kirby\Exception\PermissionException;
-use Kirby\Panel\Panel;
 use Throwable;
 
 /**
@@ -45,11 +44,26 @@ final class Guard
     {
         $user ??= App::instance()->user();
 
-        if ($user === null || Panel::hasAccess($user, self::AREA) === false) {
+        if ($user === null || self::hasArea($user) === false) {
             return false;
         }
 
         return $user->role()->permissions()->for(Options::PREFIX, $action);
+    }
+
+    /**
+     * Whether the user's role may open the Panel and this area. Kirby 6
+     * removed `Panel::hasAccess($user, $area)`; its replacement,
+     * `$kirby->panel()->access()->area()`, only checks the logged-in user,
+     * so this reads the role's `access` permissions the same way for any
+     * user. An area the role doesn't mention is allowed.
+     */
+    public static function hasArea(User $user): bool
+    {
+        $access = $user->role()->permissions()->toArray()['access'] ?? [];
+
+        return ($access['panel'] ?? true) === true
+            && ($access[self::AREA] ?? true) === true;
     }
 
     /** @return array<string, bool> every action for the current user */
@@ -90,7 +104,7 @@ final class Guard
         // reads need no plugin permission, but always the area itself
         $user = App::instance()->user();
 
-        if ($user === null || Panel::hasAccess($user, self::AREA) === false) {
+        if ($user === null || self::hasArea($user) === false) {
             throw new PermissionException(message: 'Your role may not use the Cloudflare area');
         }
 

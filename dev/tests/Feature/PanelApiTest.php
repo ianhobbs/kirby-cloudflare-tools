@@ -3,6 +3,7 @@
 use IanHobbs\CloudflareTools\Panel\Guard;
 use Kirby\Exception\Exception;
 use Kirby\Exception\PermissionException;
+use Kirby\Toolkit\HtmlString;
 
 it('reports status without ever sending the token to the Panel', function () {
     fake()
@@ -113,6 +114,7 @@ it('loads the page purge dialog with the URLs it will clear', function () {
     $result = $dialog['load']('blog+hello');
 
     expect($result['component'])->toBe('k-text-dialog')
-        ->and($result['props']['text'])->toContain('https://example.com/blog/hello')
+        ->and($result['props']['text'])->toBeInstanceOf(HtmlString::class)
+        ->and((string)$result['props']['text'])->toContain('https://example.com/blog/hello')
         ->and($result['props']['submitButton']['text'])->toBe('Purge 3 URLs');
 });
