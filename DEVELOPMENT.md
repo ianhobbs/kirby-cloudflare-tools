@@ -319,9 +319,6 @@ need an organisation token or a customer session, and neither can ship, so
 "2 of 5 sites used" can't be shown. Keep the customer's billing address out
 of the stored record.
 
-**Porting to 2.x:** done on 2026-11-30 for 1.0.4. Port 1.0.5 the same way:
-merge `main` into `feature/kirby6`.
-
 ## Release checklist
 
 Selling the plugin (the licence model, seller, tiers, and what must change
