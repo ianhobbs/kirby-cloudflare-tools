@@ -277,8 +277,8 @@ path.
 
 ### Planned: key expiry and a Licence tab
 
-Slated 2026-11-26 for 1.0.5, then ported to 2.x (Kirby 6, the
-`feature/kirby6` branch).
+For 2.x (Kirby 6) only; decided 2026-11-30. 1.x (Kirby 5) gets bug and
+security fixes only, so it won't get this.
 
 **Decided:** the Panel never shows the key, not even to admins; the masked
 `display_key` stays. An active key gets a green tick. A key that fails,
