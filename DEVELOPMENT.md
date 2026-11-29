@@ -274,49 +274,13 @@ activate. Add a hosts-file entry (for example `cloudflare-tools.example`
 pointing at 127.0.0.1) and set Kirby's `url` option to it to test the public
 path.
 
-### Planned: key expiry and a Licence tab
+### Key expiry
 
-Slated 2026-11-26 for 1.0.5. Built on `main` and cherry-picked to `1.x`
-(see "The 1.x line" below).
-
-**Decided:** the Panel never shows the key, not even to admins; the masked
-`display_key` stays. An active key gets a green tick. A key that fails,
-expires or is revoked gets two links: manage the key in Polar's customer
-portal (`https://polar.sh/ianhobbs-media/portal`, as a new `licensePortal`
-option next to `licenseShop`), and buy one (`licenseShop`). Kirby role
-permissions are out of scope.
-
-**Expiry.** LICENSE §3.2–3.3 grants a perpetual licence for the major
-version, but a Polar benefit with expiration switched on gives one-time keys
-an `expires_at`. Once it passes, validate answers 404, and the plugin then
-shows "Licence inactive". Decide first:
-
-- Switch expiration off on the Polar benefits, so they match LICENSE. Polar
-  re-applies the benefit's expiration whenever the benefit or a grant is
-  updated, so check that existing keys lose their `expires_at`. Or:
-- Change the terms (for example a year of updates), and have the plugin
-  treat expiry as "updates ended" rather than "inactive".
-
-Gaps in the plugin, whichever way that goes:
-
-- `status()` never compares the stored `expires` with the clock. The System
-  view keeps showing "Active" past the date until the next check, and that
-  check only runs when someone opens the Cloudflare area.
-- An expired key gets the same message as a revoked one. When the stored
-  date has passed, say "expired on …".
-- Nothing warns ahead of the date (for example 30 days before).
-- Subscription keys have no `expires_at`; Polar revokes them when the
-  subscription ends.
-
-**Licence tab** (admins only; tabs currently have no per-role filter).
-Validate needs no token, and returns `display_key`, `status`,
-`limit_activations`, `usage`, `validations`, `last_validated_at`,
-`expires_at`, `benefit_id` (map it to a tier name), `customer` (name, email,
-billing address) and the `activation` for this site (`label`, `created_at`).
-It returns no activation count and no list of the key's other sites. Those
-need an organisation token or a customer session, and neither can ship, so
-"2 of 5 sites used" can't be shown. Keep the customer's billing address out
-of the stored record.
+1.x never compares a key's `expires_at` with the clock. Once it passes,
+validate answers 404 and the plugin shows "Licence inactive", the same as a
+revoked key. LICENSE §3.2–3.3 grants a perpetual licence for the major
+version, so keep expiration switched off on the 1.x Polar benefit. Expiry
+handling and a Licence tab are 2.x only.
 
 ## Release checklist
 
@@ -373,9 +337,9 @@ checks the Kirby version.
 
 ### To cherry-pick from `main`
 
-- **1.0.5:** key expiry, the Licence tab and the `licensePortal` option
-  (see "Planned: key expiry and a Licence tab").
-- **Bug fixes** that affect Kirby 5 sites, and **security fixes**.
+Bug fixes that affect Kirby 5 sites, and security fixes. Nothing else:
+new features, including the licence work planned for 2.x (key expiry, a
+Licence tab, the `licensePortal` option), stay on `main`.
 
 ```bash
 git switch 1.x
