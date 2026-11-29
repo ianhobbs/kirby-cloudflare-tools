@@ -1,5 +1,9 @@
 # Cloudflare Tools for Kirby
 
+[![Kirby 5](https://img.shields.io/badge/Kirby-5-000000?logo=kirby&logoColor=white)](https://getkirby.com)
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
+[![Composer](https://img.shields.io/packagist/v/ianhobbs/kirby-cloudflare-tools?logo=composer&logoColor=white&label=Composer)](https://packagist.org/packages/ianhobbs/kirby-cloudflare-tools)
+
 **For Kirby 5** · PHP 8.3+ · any Cloudflare plan, including Free
 
 A Cloudflare control panel inside the Kirby Panel. Editors purge the cache,
@@ -478,7 +482,8 @@ works:
 - **On the command line**: `vendor/bin/kirby cloudflare-tools:license activate KEY`.
   Set Kirby's `url` option first, so the plugin knows the site's address.
 
-Each public website uses one activation of your key. Local and staging sites
+Each public website uses one activation of your key; an unlimited key is
+checked but not counted. Local and staging sites
 (`localhost`, `*.test`, `*.local`, `*.ddev.site`, private network addresses)
 need none. Add other staging hosts to `licenseIgnore`:
 

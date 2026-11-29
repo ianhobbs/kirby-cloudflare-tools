@@ -1,6 +1,6 @@
 {
   "name": "@ianhobbs/kirby-cloudflare-tools",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "description": "Kirby CMS plugin — a Cloudflare control panel in the Panel",
   "private": true,
   "type": "module",
@@ -16,6 +16,6 @@
     "kirbyup": "^3.5.0"
   },
   "overrides": {
-    "vite": "^6.4.3"
+    "vite": "^6.4.6"
   }
 }

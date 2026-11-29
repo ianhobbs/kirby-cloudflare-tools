@@ -38,3 +38,15 @@ src/assets/Poster.ai
 # Kirby loads it instead of index.js, so it must never ship
 index.dev.js
 index.dev.mjs
+
+# --- Sensitive files: security review 2026-11-22 (Claude) ---
+# NOTE: already-tracked files must also be untracked with `git rm --cached` — see SECURITY-TODO.md
+!.env.example
+*.pem
+*.key
+id_rsa*
+*.sqlite
+.htpasswd
+site/accounts/
+*.license
+.license
