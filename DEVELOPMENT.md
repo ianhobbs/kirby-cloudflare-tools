@@ -276,8 +276,8 @@ path.
 
 ### Planned: key expiry and a Licence tab
 
-Slated 2026-11-26 for 1.0.5, then ported to 2.x (Kirby 6, the
-`feature/kirby6` branch).
+Slated 2026-11-26 for 1.0.5. Built on `main` and cherry-picked to `1.x`
+(see "The 1.x line" below).
 
 **Decided:** the Panel never shows the key, not even to admins; the masked
 `display_key` stays. An active key gets a green tick. A key that fails,
@@ -318,12 +318,6 @@ need an organisation token or a customer session, and neither can ship, so
 "2 of 5 sites used" can't be shown. Keep the customer's billing address out
 of the stored record.
 
-**Porting to 2.x:** merge `main` into `feature/kirby6`; it has lacked 1.0.3
-and 1.0.4 since 2026-10-19. That branch's `composer.json` still has 1.x's
-`"conflict": {"getkirby/cms": "<5.0.0 || >=6.0.0"}`, which makes Composer
-refuse every Kirby 6 site: change it to `"<6.0.0 || >=7.0.0"`. Kirby 6.0.0
-is now stable, and that branch's `dev/` still runs 6.0.0-beta.1.
-
 ## Release checklist
 
 Selling the plugin (the licence model, seller, tiers, and what must change
@@ -341,7 +335,7 @@ VENDOR-STRATEGY.md (kept outside the repository).
 
    ```bash
    git tag -a vx.y.z -m "vx.y.z — summary"
-   git push origin main --follow-tags
+   git push origin 1.x --follow-tags
    ```
 
 6. Check what ships: `git archive --format=tar vx.y.z | tar -t` lists no
@@ -365,15 +359,44 @@ from tags. ZIP and submodule installs get the version from
 composer.json (see the packaging guide). Submit the package to Packagist
 once, after the first tag.
 
-## Kirby 6
+## The 1.x line (Kirby 5)
 
-The current line targets Kirby 5 (Vue 2 Panel) and is pinned with
-`"conflict": {"getkirby/cms": "<5.0.0 || >=6.0.0"}`. Kirby 6 moves the Panel
-to Vue 3; that is a major version of this plugin with a newer kirbyup. The
-components use the Options API and core `k-*` components only, so the port
-should mostly be verification.
+`1.x` is the Kirby 5 line (Vue 2 Panel). New work happens on `main`, which
+becomes 2.x (Kirby 6) at 2.0.0; `1.x` only takes the changes listed below,
+cherry-picked from `main`, and releases them as 1.0.x.
 
-ZIP and submodule installs never see the `conflict` rule, so `index.php`
-asks `Compat::supported()` first: on any Kirby but 5 it registers nothing
-and logs `Compat::message()`. `classes/Compat.php` is the only place that
+It is pinned with `"conflict": {"getkirby/cms": "<5.0.0 || >=6.0.0"}`. ZIP
+and submodule installs never see that rule, so `index.php` asks
+`Compat::supported()` first: on any Kirby but 5 it registers nothing and
+logs `Compat::message()`. `classes/Compat.php` is the only place that
 checks the Kirby version.
+
+### To cherry-pick from `main`
+
+- **1.0.5:** key expiry, the Licence tab and the `licensePortal` option
+  (see "Planned: key expiry and a Licence tab").
+- **Bug fixes** that affect Kirby 5 sites, and **security fixes**.
+
+```bash
+git switch 1.x
+git cherry-pick -x <commit>     # -x records where it came from
+cd dev && composer test         # on Kirby 5
+```
+
+PHP under `classes/` and `config/` mostly applies as it is. Panel changes
+under `src/` usually need porting by hand to Vue 2, then `npm run build`
+with kirbyup 3; never pick a built `index.js` or `index.css`.
+
+### Never pick
+
+These are the Kirby 6 differences; keep 1.x's versions when a pick
+touches them:
+
+- `Compat::KIRBY` (5 here), and `composer.json`'s `conflict`,
+  `extra.kirby.compatible` and keywords.
+- `package.json` and `.nvmrc` (kirbyup 4, Node 24), and `dev/composer.json`
+  (Kirby 6, Pest 4, Kirby MCP 6).
+- `Kirby\Toolkit\HtmlString` and the Panel's `$h()`: Kirby 6 only. Kirby 5
+  shows dialog HTML as it is.
+- `Guard::hasArea()`: Kirby 5 still has `Panel::hasAccess()`.
+- The 2.x README, version numbers and changelog entries.
