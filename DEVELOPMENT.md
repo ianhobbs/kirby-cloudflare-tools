@@ -346,11 +346,17 @@ VENDOR-STRATEGY.md (kept outside the repository).
 6. Check what ships: `git archive --format=tar vx.y.z | tar -t` lists no
    `dev/` or `src/`.
 7. Create a GitHub Release from the tag, so the README's download link has
-   an archive to offer. Mark betas as pre-releases:
+   an archive to offer. Name the Kirby version in the title, and mark
+   betas as pre-releases:
 
    ```bash
-   gh release create vx.y.z --verify-tag --title "vx.y.z" --notes "…"   # add --prerelease for betas
+   gh release create vx.y.z --verify-tag --title "vx.y.z (Kirby 5)" --notes "…"   # add --prerelease for betas
    ```
+
+Branches are named after the plugin's major version (`1.x`, later `2.x`),
+not Kirby's: Composer reads a version-like branch name as `1.x-dev`, so
+`^1.0@dev` finds it with no `branch-alias`. The Kirby version goes in the
+README table, release titles and changelog headings instead.
 
 Don't add a `"version"` field to `composer.json`; Packagist reads versions
 from tags. ZIP and submodule installs get the version from

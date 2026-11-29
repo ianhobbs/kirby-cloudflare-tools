@@ -8,9 +8,8 @@
 
 On Kirby 5? Use [Cloudflare Tools 1.x](https://github.com/ianhobbs/kirby-cloudflare-tools/tree/1.x).
 
-A Cloudflare control panel inside the Kirby Panel. Editors purge the cache,
-switch Development Mode or "I'm Under Attack", and read their traffic;
-admins manage zone settings, bots, IP rules, SSL/TLS and DNS. All of it
+A Cloudflare control panel inside the Kirby. The plugin offers cache controls,
+and read their traffic stats. Admins manage zone settings, bots, IP rules, SSL/TLS and DNS. All of it
 works on Cloudflare's **Free plan**.
 
 - **Cache** — purge everything, or by URL, prefix, hostname or cache tag; a
@@ -32,22 +31,18 @@ works on Cloudflare's **Free plan**.
   and plugins, with room to add the parts of Cloudflare's API it doesn't
   cover yet.
 
-The API token never reaches the browser. The Panel talks to the plugin's own
-API routes, which need a logged-in Panel user, and the plugin talks to
-Cloudflare from the server.
-
 ## Requirements
 
 - Kirby 6. On any other Kirby this version switches itself off and logs
   why; Kirby 5 sites need Cloudflare Tools 1.x.
+- PHP 8.3 or later, with cURL. 8.3 is the minimum: Composer refuses to
+  install the plugin on older versions.
+- A domain on Cloudflare (any plan)
 
 | Kirby | Cloudflare Tools | Composer constraint |
 | ----- | ---------------- | ------------------- |
 | 6     | 2.x              | `^2.0`              |
 | 5     | 1.x              | `^1.0`              |
-- PHP 8.3 or later, with cURL. 8.3 is the minimum: Composer refuses to
-  install the plugin on older versions.
-- A domain on Cloudflare (any plan)
 
 ## Installation
 
