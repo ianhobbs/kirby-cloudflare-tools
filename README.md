@@ -6,9 +6,9 @@
 
 **For Kirby 5** · PHP 8.3+ · any Cloudflare plan, including Free
 
-A Cloudflare control panel inside the Kirby. The plugin offers cache controls,
-and read their traffic stats. Admins manage zone settings, bots, IP rules, SSL/TLS and DNS. All of it
-works on Cloudflare's **Free plan**.
+A Cloudflare control panel inside the Kirby Panel. Editors get cache
+controls and traffic stats; admins manage zone settings, bots, IP rules,
+SSL/TLS and DNS. All of it works on Cloudflare's **Free plan**.
 
 - **Cache** — purge everything, or by URL, prefix, hostname or cache tag; a
   **Purge** button on every page; optional purge-on-save; Tiered Cache.
@@ -31,10 +31,16 @@ works on Cloudflare's **Free plan**.
 
 ## Requirements
 
-- Kirby 5. V1
-- Kirby 6. V2
-- PHP 8.3 or later, with cURL. 8.3 is the minimum:
+- Kirby 5. On any other Kirby this version switches itself off and logs
+  why; Kirby 6 sites need Cloudflare Tools 2.x.
+- PHP 8.3 or later, with cURL. 8.3 is the minimum: Composer refuses to
+  install the plugin on older versions.
 - A domain on Cloudflare (any plan)
+
+| Kirby | Cloudflare Tools | Composer constraint |
+| ----- | ---------------- | ------------------- |
+| 6     | 2.x              | `^2.0`              |
+| 5     | 1.x              | `^1.0`              |
 
 ## Installation
 
