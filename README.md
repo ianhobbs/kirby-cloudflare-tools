@@ -39,10 +39,10 @@ SSL/TLS and DNS. All of it works on Cloudflare's **Free plan**.
   install the plugin on older versions.
 - A domain on Cloudflare (any plan)
 
-| Kirby | Cloudflare Tools | Composer constraint |
-| ----- | ---------------- | ------------------- |
-| 6     | 2.x              | `^2.0`              |
-| 5     | 1.x              | `^1.0`              |
+| Kirby | Cloudflare Tools | Composer constraint | Status                  |
+| ----- | ---------------- | ------------------- | ----------------------- |
+| 6     | 2.x              | `^2.0`              | Beta                    |
+| 5     | 1.x              | `^1.0`              | Bug and security fixes  |
 
 ## Installation
 
