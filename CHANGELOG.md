@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.0.0-beta.1 — unreleased
+
+The Kirby 6 line. Kirby 5 sites stay on 1.x, which keeps getting fixes.
+
+- **Breaking:** needs Kirby 6. Composer refuses Kirby 5 and Kirby 7; a ZIP
+  or submodule copy switches itself off on them and logs why.
+- The Panel bundle is built for Kirby 6's Vue 3 Panel (kirbyup 4).
+- Area access is checked from the role's `access` permissions, since
+  Kirby 6 removed `Panel::hasAccess()`. Role permissions work as before.
+- The licence and purge dialogs, and the DNS and IP rule delete
+  confirmations, mark their HTML as trusted, so Kirby 6 doesn't show it
+  escaped.
+- The DNS filter field binds its value explicitly: in Vue 3, `v-model`
+  on a Kirby input silently stops updating.
+- Includes every 1.x fix up to 1.0.4.
+
 ## 1.0.4 — 2026-11-26
 
 - Unlimited licence keys now work. The licence server can't activate a key

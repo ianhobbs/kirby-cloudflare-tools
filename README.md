@@ -1,10 +1,12 @@
 # Cloudflare Tools for Kirby
 
-[![Kirby 5](https://img.shields.io/badge/Kirby-5-000000?logo=kirby&logoColor=white)](https://getkirby.com)
+[![Kirby 6](https://img.shields.io/badge/Kirby-6-000000?logo=kirby&logoColor=white)](https://getkirby.com)
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net/supported-versions.php)
 [![Composer](https://img.shields.io/packagist/v/ianhobbs/kirby-cloudflare-tools?logo=composer&logoColor=white&label=Composer)](https://packagist.org/packages/ianhobbs/kirby-cloudflare-tools)
 
-**For Kirby 5** · PHP 8.3+ · any Cloudflare plan, including Free
+**For Kirby 6** · PHP 8.3+ · any Cloudflare plan, including Free
+
+On Kirby 5? Use [Cloudflare Tools 1.x](https://github.com/ianhobbs/kirby-cloudflare-tools/tree/1.x).
 
 A Cloudflare control panel inside the Kirby Panel. Editors purge the cache,
 switch Development Mode or "I'm Under Attack", and read their traffic;
@@ -36,8 +38,13 @@ Cloudflare from the server.
 
 ## Requirements
 
-- Kirby 5. On Kirby 6 this version switches itself off and logs why;
-  Kirby 6 sites need Cloudflare Tools 2.x.
+- Kirby 6. On any other Kirby this version switches itself off and logs
+  why; Kirby 5 sites need Cloudflare Tools 1.x.
+
+| Kirby | Cloudflare Tools | Composer constraint |
+| ----- | ---------------- | ------------------- |
+| 6     | 2.x              | `^2.0`              |
+| 5     | 1.x              | `^1.0`              |
 - PHP 8.3 or later, with cURL. 8.3 is the minimum: Composer refuses to
   install the plugin on older versions.
 - A domain on Cloudflare (any plan)
@@ -47,6 +54,9 @@ Cloudflare from the server.
 ```bash
 composer require ianhobbs/kirby-cloudflare-tools
 ```
+
+While 2.0 is in beta, ask for it by name:
+`composer require ianhobbs/kirby-cloudflare-tools:^2.0@beta`.
 
 Composer puts the plugin in `site/plugins/cloudflare-tools/`.
 
@@ -59,6 +69,14 @@ Or add it as a Git submodule:
 ```bash
 git submodule add https://github.com/ianhobbs/kirby-cloudflare-tools.git site/plugins/cloudflare-tools
 ```
+
+### Upgrading from 1.x
+
+Upgrade Kirby to 6 first, then the plugin:
+`composer require ianhobbs/kirby-cloudflare-tools:^2.0`. Options, CLI
+commands, the PHP API and role permissions are unchanged. A ZIP or
+submodule copy of 1.x on a Kirby 6 site switches itself off until you
+replace it.
 
 ## Credentials
 

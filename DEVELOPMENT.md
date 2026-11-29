@@ -151,7 +151,8 @@ npm run build     # src/ → index.js + index.css
 npm run dev       # kirbyup dev server with hot reload
 ```
 
-Built with kirbyup against the Panel's own Vue 2.7. Commit `index.js` and
+Built with kirbyup 4 (Node 24+, see `.nvmrc`) against the Kirby 6
+Panel's own Vue 3. Commit `index.js` and
 `index.css` after every change under `src/`: a Composer install has no
 build step.
 
@@ -318,11 +319,8 @@ need an organisation token or a customer session, and neither can ship, so
 "2 of 5 sites used" can't be shown. Keep the customer's billing address out
 of the stored record.
 
-**Porting to 2.x:** merge `main` into `feature/kirby6`; it has lacked 1.0.3
-and 1.0.4 since 2026-10-19. That branch's `composer.json` still has 1.x's
-`"conflict": {"getkirby/cms": "<5.0.0 || >=6.0.0"}`, which makes Composer
-refuse every Kirby 6 site: change it to `"<6.0.0 || >=7.0.0"`. Kirby 6.0.0
-is now stable, and that branch's `dev/` still runs 6.0.0-beta.1.
+**Porting to 2.x:** done on 2026-11-30 for 1.0.4. Port 1.0.5 the same way:
+merge `main` into `feature/kirby6`.
 
 ## Release checklist
 
@@ -330,8 +328,9 @@ Selling the plugin (the licence model, seller, tiers, and what must change
 before the first public push) is covered in
 VENDOR-STRATEGY.md (kept outside the repository).
 
-1. Update the version in `index.php` (`version:`), `package.json`, and
-   `dev/tests/Feature/PluginTest.php`; add a `CHANGELOG.md` entry.
+1. Update the version in `index.php` (`version:`) and `package.json`
+   (`npm version x.y.z --no-git-tag-version`, which also updates the lock
+   file); `PluginTest` checks they match. Add a `CHANGELOG.md` entry.
 2. `cd dev && composer test` — everything passes.
 3. `npm run build` if anything under `src/` changed, and commit `index.js`
    and `index.css`.
@@ -391,10 +390,10 @@ the only place that checks the Kirby version. `Compat::KIRBY` is 5 on
 
 ### The Kirby 6 dev environment
 
-On `feature/kirby6`, `dev/composer.json` installs the Kirby 6 beta
-(`minimum-stability: beta`), Pest 4 (PHP 8.3+) and
-[Kirby MCP](https://github.com/bnomei/kirby-mcp) 6.x, whose knowledge base
-and skills follow Kirby 6 (Kirby MCP 1.x is the Kirby 5 line):
+On `feature/kirby6`, `dev/composer.json` installs Kirby 6, Pest 4
+(PHP 8.3+) and [Kirby MCP](https://github.com/bnomei/kirby-mcp) 6.x, whose
+knowledge base and skills follow Kirby 6 (Kirby MCP 1.x is the Kirby 5
+line):
 
 ```bash
 cd dev
@@ -407,75 +406,61 @@ Run `claude mcp add` from the worktree root with absolute paths, so the
 server belongs to that folder only. After `composer update
 bnomei/kirby-mcp`, run `vendor/bin/kirby-mcp update`.
 
-The Panel bundle needs kirbyup 4 (pre-release under the `next` tag),
-which needs Node 24+:
+The Panel bundle needs kirbyup 4, which needs Node 24+:
 
 ```bash
-nvm use 24
-npx kirbyup@next src/index.js       # build
-npx kirbyup@next dev src/index.js   # dev server; writes index.dev.js
+nvm use          # reads .nvmrc
+npm run build    # kirbyup src/index.js
+npm run dev      # kirbyup dev src/index.js; writes index.dev.js
 ```
 
 Kirby 6 loads `index.dev.js` instead of `index.js` when it exists (Kirby 5
 used `index.dev.mjs`). It is gitignored and must never ship.
 
-### Status on 6.0.0-beta.1 (checked 2026-10-19)
+### Status on 6.0.0 (checked 2026-11-30)
 
-- **Pest suite:** 130 of 148 pass. All 18 failures have one cause,
-  `Panel::hasAccess()` in `Panel\Guard`, which Kirby 6 removed. With that
-  call replaced, all 148 pass.
-- **Panel bundle:** builds with kirbyup 4.0.0-beta.1 without changes
-  (33 kB). Not yet checked in the browser.
-- **Dev site:** boots; the Panel install screen loads.
+- **Pest suite:** all 159 pass on Kirby 6.0.0, PHP 8.4.
+- **Panel bundle:** builds with kirbyup 4.0.0 (33 kB). Not yet checked in
+  the browser.
+- **Kirby 5:** a 2.x copy switches itself off and logs that Kirby 5 needs
+  1.x (checked on 5.6.4; CI checks it on every push).
 
-### Port checklist
+### Port: done
 
-PHP:
+- `Panel\Guard::hasArea()` replaces `Panel::hasAccess()`, which Kirby 6
+  removed. Kirby 6's `$kirby->panel()->access()->area()` only checks the
+  logged-in user, but `Guard::can()` takes any `$user`, so `hasArea()`
+  reads that user's role `access` permissions the same way.
+- Trusted HTML: Kirby 6 escapes plain strings in dialog text and in
+  `k-box`, `k-text`, `k-item` and `k-tag`. The licence and purge dialogs in
+  `config/areas.php` wrap their HTML in `Kirby\Toolkit\HtmlString`; the
+  delete confirmations in `DnsTab.vue` and `SecurityTab.vue` use `$h()`
+  and `$esc()`.
+- `composer.json`: `"conflict": {"getkirby/cms": "<6.0.0 || >=7.0.0"}`,
+  `extra.kirby.compatible: "^6.0"`, keyword `kirby6`. PHP stays `>=8.3`.
+- `Compat::KIRBY` is 6.
+- `package.json`: kirbyup `^4.0.0`, `engines.node` `>=24.0.0`, no Vite
+  override; `.nvmrc` says 24.
+- `DnsTab.vue`: the filter binds `:value` and `@input` (`v-model` on a
+  `k-*-input` silently stops working in Vue 3).
+- Exceptions already use named arguments (Kirby 6 dropped the array form)
+  and view buttons are declared as arrays in the area.
+- CI: `.github/workflows/tests.yml` runs Kirby 6 · PHP 8.3 and 8.5, and the
+  Kirby 5 switch-off check.
+- README: supported Kirby versions at the top, the 1.x/2.x table, an
+  upgrade note.
 
-1. `Panel\Guard`: replace `Panel::hasAccess($user, self::AREA)` (lines 48
-   and 93). Kirby 6's `$kirby->panel()->access()->area($area)` only checks
-   the logged-in user, but `Guard::can()` takes any `$user`, so read that
-   user's `access` permissions directly, or drop the `$user` parameter.
-2. Trusted HTML: Kirby 6 escapes plain strings in dialog text and in
-   `k-box`, `k-text`, `k-item` and `k-tag`. `config/areas.php` builds HTML
-   for the licence dialog's info text (line 81 on) and the purge dialog
-   (line 178 on): wrap it in `Kirby\Toolkit\HtmlString`.
-3. `composer.json`: `"php": ">=8.3"`,
-   `"conflict": {"getkirby/cms": "<6.0.0-beta.1 || >=7.0.0"}`,
-   `extra.kirby.compatible: "^6.0"` (also matches the betas), keyword
-   `kirby6` in place of `kirby5`.
-4. Version guard: done. `Compat::KIRBY` is 6, so a 2.x copy on a Kirby 5
-   site switches itself off and its log message points to 1.x.
-5. Exceptions already use named arguments (Kirby 6 dropped the array form)
-   and view buttons are declared as arrays in the area, so neither needs
-   changes. Check again after each Kirby beta.
+### Before 2.0.0-beta.1
 
-Panel (Vue 3):
-
-1. `package.json`: `kirbyup` `^4` (the `next` tag until it is stable),
-   `engines.node` `>=24`, drop the Vite 6 override; add an `.nvmrc`.
-2. `DnsTab.vue` line 6: `v-model` on a `k-*-input` silently stops working
-   in Vue 3. Bind `:value` and `@input` as the other tabs do.
-3. Trusted HTML: the confirm dialogs in `DnsTab.vue` (line 192) and
-   `SecurityTab.vue` (line 199) pass HTML as text. Mark it with `$h()`.
-4. Check every tab, the page Purge button and the licence dialog in the dev
+1. Check every tab, the page Purge button and the licence dialog in the dev
    site with the browser console open: Kirby logs components it can't
-   register, and kirbyup's dev mode adds Vue's warnings.
-5. Every component that emits declares `emits` already; keep it that way
-   (undeclared listeners land on the root element in Vue 3).
+   register, and kirbyup's dev mode adds Vue's warnings. Every component
+   that emits declares `emits`; keep it that way (undeclared listeners land
+   on the root element in Vue 3).
+2. Decide the licence (below). Betas can ship before it is built, since a
+   missing or inactive licence never switches anything off.
 
-Kirby 6 features to look at once the port works:
-
-- **Content negotiation:** Kirby 6 can serve a page's Markdown or JSON
-  representation for the same URL, chosen by the `Accept` header.
-  Cloudflare's cache doesn't vary on `Accept`, so a cached HTML page could
-  be served to a client asking for JSON, or the other way round. Find out
-  what Kirby sends (`Vary`, cache headers) and document it; maybe warn in
-  Diagnostics when it is on.
-- **Buttons field:** a blueprint field that opens a dialog. A ready-made
-  "Purge this page" button for blueprints would suit editors.
-- **Live editor:** check how purge-on-save behaves while editors type in
-  the new live preview (it should still fire only on save).
+### Before 2.0.0
 
 Licence:
 
@@ -489,13 +474,22 @@ Licence:
    and refuse it with a message that a Kirby 6 licence is needed.
 3. Tests for a 1.x key refused on activation and on the daily check.
 
-CI and release:
+Release:
 
-1. `main` has no CI yet. `.github/workflows/tests.yml` in
-   `archive/kirby4-lite` is a starting point: on `main` run Kirby 5 · PHP
-   8.2 and 8.5, on `feature/kirby6` the Kirby 6 beta · PHP 8.3 and 8.5.
-2. Tag 2.0.0-beta.1 once the checklist above passes on the Kirby beta.
-   Re-test on every Kirby beta and RC; Kirby plans 6.0.0 before the end of
-   2026.
-3. README: supported Kirby versions at the top, an upgrade note from 1.x,
-   and which plugin line to install for Kirby 5 and Kirby 6.
+1. Branch `1.x` from `main` and push it (the README's Kirby 5 link points
+   there). Add CI to it: Kirby 5 · PHP 8.3 and 8.5.
+2. Merge `feature/kirby6` into `main`, set the version to 2.0.0, tag.
+3. Delete `feature/kirby6` and its worktree.
+
+Kirby 6 features to look at once 2.0.0 ships:
+
+- **Content negotiation:** Kirby 6 can serve a page's Markdown or JSON
+  representation for the same URL, chosen by the `Accept` header.
+  Cloudflare's cache doesn't vary on `Accept`, so a cached HTML page could
+  be served to a client asking for JSON, or the other way round. Find out
+  what Kirby sends (`Vary`, cache headers) and document it; maybe warn in
+  Diagnostics when it is on.
+- **Buttons field:** a blueprint field that opens a dialog. A ready-made
+  "Purge this page" button for blueprints would suit editors.
+- **Live editor:** check how purge-on-save behaves while editors type in
+  the new live preview (it should still fire only on save).
