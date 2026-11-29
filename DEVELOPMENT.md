@@ -274,6 +274,56 @@ activate. Add a hosts-file entry (for example `cloudflare-tools.example`
 pointing at 127.0.0.1) and set Kirby's `url` option to it to test the public
 path.
 
+### Planned: key expiry and a Licence tab
+
+Slated 2026-11-26 for 1.0.5, then ported to 2.x (Kirby 6, the
+`feature/kirby6` branch).
+
+**Decided:** the Panel never shows the key, not even to admins; the masked
+`display_key` stays. An active key gets a green tick. A key that fails,
+expires or is revoked gets two links: manage the key in Polar's customer
+portal (`https://polar.sh/ianhobbs-media/portal`, as a new `licensePortal`
+option next to `licenseShop`), and buy one (`licenseShop`). Kirby role
+permissions are out of scope.
+
+**Expiry.** LICENSE §3.2–3.3 grants a perpetual licence for the major
+version, but a Polar benefit with expiration switched on gives one-time keys
+an `expires_at`. Once it passes, validate answers 404, and the plugin then
+shows "Licence inactive". Decide first:
+
+- Switch expiration off on the Polar benefits, so they match LICENSE. Polar
+  re-applies the benefit's expiration whenever the benefit or a grant is
+  updated, so check that existing keys lose their `expires_at`. Or:
+- Change the terms (for example a year of updates), and have the plugin
+  treat expiry as "updates ended" rather than "inactive".
+
+Gaps in the plugin, whichever way that goes:
+
+- `status()` never compares the stored `expires` with the clock. The System
+  view keeps showing "Active" past the date until the next check, and that
+  check only runs when someone opens the Cloudflare area.
+- An expired key gets the same message as a revoked one. When the stored
+  date has passed, say "expired on …".
+- Nothing warns ahead of the date (for example 30 days before).
+- Subscription keys have no `expires_at`; Polar revokes them when the
+  subscription ends.
+
+**Licence tab** (admins only; tabs currently have no per-role filter).
+Validate needs no token, and returns `display_key`, `status`,
+`limit_activations`, `usage`, `validations`, `last_validated_at`,
+`expires_at`, `benefit_id` (map it to a tier name), `customer` (name, email,
+billing address) and the `activation` for this site (`label`, `created_at`).
+It returns no activation count and no list of the key's other sites. Those
+need an organisation token or a customer session, and neither can ship, so
+"2 of 5 sites used" can't be shown. Keep the customer's billing address out
+of the stored record.
+
+**Porting to 2.x:** merge `main` into `feature/kirby6`; it has lacked 1.0.3
+and 1.0.4 since 2026-10-19. That branch's `composer.json` still has 1.x's
+`"conflict": {"getkirby/cms": "<5.0.0 || >=6.0.0"}`, which makes Composer
+refuse every Kirby 6 site: change it to `"<6.0.0 || >=7.0.0"`. Kirby 6.0.0
+is now stable, and that branch's `dev/` still runs 6.0.0-beta.1.
+
 ## Release checklist
 
 Selling the plugin (the licence model, seller, tiers, and what must change

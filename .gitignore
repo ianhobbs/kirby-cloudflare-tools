@@ -36,7 +36,7 @@ src/assets/Poster.ai
 
 
 # --- Sensitive files: security review 2026-11-22 (Claude) ---
-# NOTE: already-tracked files must also be untracked with `git rm --cached` — see SECURITY-TODO.md
+# Already-tracked files stay tracked: untrack them with `git rm --cached`
 !.env.example
 *.pem
 *.key
