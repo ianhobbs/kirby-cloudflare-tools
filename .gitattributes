@@ -21,3 +21,4 @@
 /VENDOR-STRATEGY.md export-ignore
 /package.json       export-ignore
 /package-lock.json  export-ignore
+/.nvmrc             export-ignore
