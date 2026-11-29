@@ -8,9 +8,9 @@
 
 On Kirby 5? Use [Cloudflare Tools 1.x](https://github.com/ianhobbs/kirby-cloudflare-tools/tree/1.x).
 
-A Cloudflare control panel inside the Kirby. The plugin offers cache controls,
-and read their traffic stats. Admins manage zone settings, bots, IP rules, SSL/TLS and DNS. All of it
-works on Cloudflare's **Free plan**.
+A Cloudflare control panel inside the Kirby Panel. Editors get cache
+controls and traffic stats; admins manage zone settings, bots, IP rules,
+SSL/TLS and DNS. All of it works on Cloudflare's **Free plan**.
 
 - **Cache** — purge everything, or by URL, prefix, hostname or cache tag; a
   **Purge** button on every page; optional purge-on-save; Tiered Cache.
