@@ -1,21 +1,18 @@
 {
   "name": "@ianhobbs/kirby-cloudflare-tools",
-  "version": "1.0.4",
+  "version": "2.0.0-beta.1",
   "description": "Kirby CMS plugin — a Cloudflare control panel in the Panel",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "kirbyup serve src/index.js",
+    "dev": "kirbyup dev src/index.js",
     "build": "kirbyup src/index.js",
     "watch": "kirbyup src/index.js --watch"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=24.0.0"
   },
   "devDependencies": {
-    "kirbyup": "^3.5.0"
-  },
-  "overrides": {
-    "vite": "^6.4.6"
+    "kirbyup": "^4.0.0"
   }
 }

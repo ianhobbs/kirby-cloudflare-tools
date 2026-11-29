@@ -3,7 +3,8 @@
     <template #options>
       <k-button-group>
         <k-input
-          v-model="search"
+          :value="search"
+          @input="search = $event"
           type="text"
           icon="search"
           placeholder="Filter…"
@@ -188,8 +189,11 @@ export default {
       }
     },
     async remove(record) {
+      // Kirby 6 escapes plain strings; $h() marks this one as trusted HTML
       const ok = await this.confirm(
-        `Delete the ${record.type} record for <strong>${this.$helper.string.escapeHTML(record.name)}</strong>? Anything that relies on it stops resolving.`,
+        this.$h(
+          `Delete the ${this.$esc(record.type)} record for <strong>${this.$esc(record.name)}</strong>? Anything that relies on it stops resolving.`
+        ),
         { button: 'Delete', theme: 'negative', icon: 'trash' }
       );
 

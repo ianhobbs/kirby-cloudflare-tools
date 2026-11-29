@@ -196,7 +196,7 @@ export default {
         return this.$panel.notification.error('Account-wide rules can only be removed in the Cloudflare dashboard');
       }
 
-      const ok = await this.confirm(`Delete the rule for ${this.$helper.string.escapeHTML(String(row.value))}?`, {
+      const ok = await this.confirm(this.$h(`Delete the rule for <strong>${this.$esc(String(row.value))}</strong>?`), {
         button: 'Delete',
         theme: 'negative',
         icon: 'trash',
