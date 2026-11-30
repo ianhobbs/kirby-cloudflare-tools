@@ -1,11 +1,11 @@
 name: Tests
 
-# 2.x runs on Kirby 6 only (1.x, on main, is the Kirby 5 line). Each cell
+# 2.x runs on Kirby 6 only (the 1.x branch is the Kirby 5 line). Each cell
 # installs Kirby into dev/ and runs the Pest suite against the plugin in the
 # repository root.
 on:
   push:
-    branches: [main, feature/kirby6]
+    branches: [main]
   pull_request:
 
 jobs:
