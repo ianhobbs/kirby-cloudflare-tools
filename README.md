@@ -7,7 +7,7 @@
 **For Kirby 5** · PHP 8.3+ · any Cloudflare plan, including Free
 
 > This 1.x line is in maintenance: it gets bug and security fixes only.
-> New features go into Cloudflare Tools 2.x for Kirby 6, coming soon.
+> New features go into [Cloudflare Tools 2.x](https://github.com/ianhobbs/kirby-cloudflare-tools) for Kirby 6, now in beta.
 
 A Cloudflare control panel inside the Kirby Panel. Editors get cache
 controls and traffic stats; admins manage zone settings, bots, IP rules,
@@ -42,7 +42,7 @@ SSL/TLS and DNS. All of it works on Cloudflare's **Free plan**.
 
 | Kirby | Cloudflare Tools | Composer constraint | Status                  |
 | ----- | ---------------- | ------------------- | ----------------------- |
-| 6     | 2.x              | `^2.0`              | In development          |
+| 6     | 2.x              | `^2.0`              | Beta                    |
 | 5     | 1.x              | `^1.0`              | Bug and security fixes  |
 
 ## Installation
