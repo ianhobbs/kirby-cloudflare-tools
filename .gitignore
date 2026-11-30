@@ -50,3 +50,5 @@ id_rsa*
 site/accounts/
 *.license
 .license
+todo.md
+todo.pdf
