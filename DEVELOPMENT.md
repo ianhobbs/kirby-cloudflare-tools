@@ -423,8 +423,10 @@ used `index.dev.mjs`). It is gitignored and must never ship.
 ### Status on 6.0.0 (checked 2026-11-30)
 
 - **Pest suite:** all 159 pass on Kirby 6.0.0, PHP 8.4.
-- **Panel bundle:** builds with kirbyup 4.0.0 (33 kB). Not yet checked in
-  the browser.
+- **Panel bundle:** builds with kirbyup 4.0.0 (33 kB). Checked in the
+  browser against a live zone, with both the built bundle and kirbyup's
+  dev mode: every tab loads, the DNS filter works, and the licence and
+  page Purge dialogs render their HTML. No console errors or Vue warnings.
 - **Kirby 5:** a 2.x copy switches itself off and logs that Kirby 5 needs
   1.x (checked on 5.6.4; CI checks it on every push).
 
@@ -453,15 +455,15 @@ used `index.dev.mjs`). It is gitignored and must never ship.
 - README: supported Kirby versions at the top, the 1.x/2.x table, an
   upgrade note.
 
-### Before 2.0.0-beta.1
+### 2.0.0-beta.1: released 2026-11-30
 
-1. Check every tab, the page Purge button and the licence dialog in the dev
-   site with the browser console open: Kirby logs components it can't
-   register, and kirbyup's dev mode adds Vue's warnings. Every component
-   that emits declares `emits`; keep it that way (undeclared listeners land
-   on the root element in Vue 3).
-2. Decide the licence (below). Betas can ship before it is built, since a
-   missing or inactive licence never switches anything off.
+Before each beta, check every tab, the page Purge button and the licence
+dialog in the dev site with the browser console open: Kirby logs
+components it can't register, and kirbyup's dev mode adds Vue's warnings.
+Every component that emits declares `emits`; keep it that way (undeclared
+listeners land on the root element in Vue 3). Betas ship before the
+licence work below, since a missing or inactive licence never switches
+anything off.
 
 ### Before 2.0.0
 

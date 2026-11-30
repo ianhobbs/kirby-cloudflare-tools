@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0-beta.1 — unreleased
+## 2.0.0-beta.1 — 2026-11-30
 
 The Kirby 6 line. Kirby 5 sites stay on 1.x, which keeps getting fixes.
 
