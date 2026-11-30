@@ -337,7 +337,7 @@ VENDOR-STRATEGY.md (kept outside the repository).
 
    ```bash
    git tag -a vx.y.z -m "vx.y.z — summary"
-   git push origin main --follow-tags
+   git push origin main --follow-tags   # 1.x releases: push origin 1.x
    ```
 
 6. Check what ships: `git archive --format=tar vx.y.z | tar -t` lists no
@@ -347,7 +347,7 @@ VENDOR-STRATEGY.md (kept outside the repository).
    betas as pre-releases:
 
    ```bash
-   gh release create vx.y.z --verify-tag --title "vx.y.z (Kirby 5)" --notes "…"   # add --prerelease for betas
+   gh release create vx.y.z --verify-tag --title "vx.y.z (Kirby 6)" --notes "…"   # add --prerelease for betas
    ```
 
 Branches are named after the plugin's major version (`1.x`, later `2.x`),
@@ -373,27 +373,27 @@ work is kept at the tag `archive/kirby4-lite`).
 ZIP and submodule installs never see the `conflict` rule, so `index.php`
 asks `Compat::supported()` first: on any Kirby major but `Compat::KIRBY`
 it registers nothing and logs `Compat::message()`. `classes/Compat.php` is
-the only place that checks the Kirby version. `Compat::KIRBY` is 5 on
-`main` and 6 on `feature/kirby6`; keep it 6 when merging `main` in.
+the only place that checks the Kirby version. `Compat::KIRBY` is 6 on
+`main` and 5 on `1.x`; never merge one branch into the other.
 
 ### Branches
 
-- `main` stays 1.x (Kirby 5) and takes 1.x fixes until 2.0.0 ships.
-- `feature/kirby6` is the 2.x line. Work on it in a second worktree, so
-  each checkout keeps its own `dev/vendor` (Kirby 5 in one, Kirby 6 in the
-  other):
+- `main` is the 2.x line (Kirby 6). 2.0.0 betas and releases are tagged
+  here; mark betas as pre-releases.
+- `1.x` is the Kirby 5 line: bug and security fixes only, tagged `v1.0.x`
+  on that branch. Work on it in a second worktree, so each checkout keeps
+  its own `dev/vendor` (Kirby 6 in one, Kirby 5 in the other):
 
   ```bash
-  git worktree add -b feature/kirby6 ../kirby-cloudflare-tools-kirby6 main
+  git worktree add ../kirby-cloudflare-tools-1x 1.x
   ```
 
-- 2.0.0 betas are tagged on `feature/kirby6` and marked as pre-releases.
-- When Kirby 6.0.0 is stable and 2.0.0 is ready: branch `1.x` from `main`,
-  merge `feature/kirby6` into `main`, tag 2.0.0.
+- A fix that both lines need goes in twice: commit it on one branch, then
+  `git cherry-pick` it onto the other.
 
 ### The Kirby 6 dev environment
 
-On `feature/kirby6`, `dev/composer.json` installs Kirby 6, Pest 4
+On `main`, `dev/composer.json` installs Kirby 6, Pest 4
 (PHP 8.3+) and [Kirby MCP](https://github.com/bnomei/kirby-mcp) 6.x, whose
 knowledge base and skills follow Kirby 6 (Kirby MCP 1.x is the Kirby 5
 line):
@@ -479,10 +479,10 @@ Licence:
 
 Release:
 
-1. Branch `1.x` from `main` and push it (the README's Kirby 5 link points
-   there). Add CI to it: Kirby 5 · PHP 8.3 and 8.5.
-2. Merge `feature/kirby6` into `main`, set the version to 2.0.0, tag.
-3. Delete `feature/kirby6` and its worktree.
+1. Done: `1.x` is branched, with CI on Kirby 5 · PHP 8.3 and 8.5 and a
+   Kirby 6 switch-off check. `feature/kirby6` is merged into `main` and
+   deleted.
+2. Set the version to 2.0.0 on `main`, tag, release.
 
 Kirby 6 features to look at once 2.0.0 ships:
 
